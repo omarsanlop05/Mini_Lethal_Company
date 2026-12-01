@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.AI;
 
 public class ThumperChaseState : State
@@ -13,7 +13,7 @@ public class ThumperChaseState : State
     public override void Enter()
     {
         agent.isStopped = false;
-        agent.speed = 3f;
+        agent.speed = 4f;   // velocidad base 4 u/s
         acceleration = 0f;
         lastSeenPosition = player.position;
         base.Enter();

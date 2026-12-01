@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.AI;
 
 public class ThumperInvestigateState : State
@@ -20,16 +20,18 @@ public class ThumperInvestigateState : State
     {
         timer += Time.deltaTime;
         // Busca de nuevo al jugador
-        if (EnemyPerception.HasLineOfSight(npc.transform, player, LayerMask.GetMask("Obstacle")))
+        // LOS + distancia máxima (20 m), igual que en Chase; evita el ping-pong Chase <-> Investigate
+        if (EnemyPerception.HasLineOfSight(npc.transform, player, LayerMask.GetMask("Obstacle"))
+            && Vector3.Distance(npc.transform.position, player.position) < 20f)
         {
             nextState = new ThumperChaseState(npc, agent, animator, player);
             stage = EVENT.EXIT;
         }
         else if (timer >= investigateTime)
         {
-            // Vuelve a patrullar (puedes reutilizar tu Patrol existente o crear uno simple)
-            nextState = new Patrol(npc, agent, animator, player);
+            // Vuelve a patrullar (wander libre; el Patrol del tutorial falla sin checkpoints)
+            nextState = new BrackenPatrolState(npc, agent, animator, player);
             stage = EVENT.EXIT;
         }
     }
-}
+}

@@ -3,7 +3,6 @@ using UnityEngine.AI;
 
 public class Idle : State
 {
-    
     public Idle(GameObject _npc, NavMeshAgent _agent, Animator _animator, Transform _player) : base(_npc, _agent, _animator, _player)
     {
         name = STATE.IDLE;

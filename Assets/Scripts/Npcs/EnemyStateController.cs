@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.AI;
 
 public class EnemyStateController : MonoBehaviour
@@ -68,12 +68,12 @@ public class EnemyStateController : MonoBehaviour
         switch (enemyType)
         {
             case EnemyType.Bracken:
-                Debug.Log($"[{name}] → instanciando BrackenStalkState");
-                return new BrackenStalkState(gameObject, agent, animator, player);
+                Debug.Log($"[{name}] → instanciando BrackenPatrolState");
+                return new BrackenPatrolState(gameObject, agent, animator, player);
 
             case EnemyType.CoilHead:
-                Debug.Log($"[{name}] → instanciando CoilHeadChaseState");
-                return new CoilHeadChaseState(gameObject, agent, animator, player);
+                Debug.Log($"[{name}] → instanciando BrackenPatrolState (CoilHead)");
+                return new BrackenPatrolState(gameObject, agent, animator, player);
 
             case EnemyType.EyelessDog:
                 Debug.Log($"[{name}] → instanciando EyelessDogPatrolState");
@@ -84,8 +84,8 @@ public class EnemyStateController : MonoBehaviour
                 return new NutcrackerPatrolState(gameObject, agent, animator, player);
 
             case EnemyType.Thumper:
-                Debug.Log($"[{name}] → instanciando ThumperChaseState");
-                return new ThumperChaseState(gameObject, agent, animator, player);
+                Debug.Log($"[{name}] → instanciando BrackenPatrolState (Thumper)");
+                return new BrackenPatrolState(gameObject, agent, animator, player);
 
             default:
                 Debug.LogError($"[{name}] → ❌ ¡Default alcanzado! enum={enemyType}");
