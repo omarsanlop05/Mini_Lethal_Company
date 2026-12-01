@@ -5,6 +5,8 @@ public class MenuSystem : MonoBehaviour
 {
     [Header("UI Panels")]
     [SerializeField] private GameObject panelCreditos;
+    [SerializeField] private GameObject panelObjetivo;
+    [SerializeField] private GameObject panelControles;
 
     public void OpenCredits()
     {
@@ -19,8 +21,20 @@ public class MenuSystem : MonoBehaviour
     public void StartGame()
     {
         Debug.Log("Starting game");
-        Time.timeScale = 1f;
+        Time.timeScale = 0f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+    }
+
+    public void ContinueGame()
+    {
+        panelObjetivo.SetActive(false);
+        panelControles.SetActive(true);
+    }
+
+    public void RunGame()
+    {
+        panelControles.SetActive(false);
+        Time.timeScale = 1f;
     }
 
     public void ExitGame()
