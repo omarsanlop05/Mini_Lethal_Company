@@ -1,12 +1,24 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.SceneManagement;
 
 public class MenuSystem : MonoBehaviour
 {
     [Header("UI Panels")]
+    [SerializeField] private GameObject panelMain;
     [SerializeField] private GameObject panelCreditos;
     [SerializeField] private GameObject panelObjetivo;
     [SerializeField] private GameObject panelControles;
+
+    [Header("Player reference")]
+    [SerializeField] private PlayerMovement playerMovement;
+
+    public void Start()
+    {
+        Time.timeScale = 0f;
+    }
+
 
     public void OpenCredits()
     {
@@ -21,8 +33,17 @@ public class MenuSystem : MonoBehaviour
     public void StartGame()
     {
         Debug.Log("Starting game");
-        Time.timeScale = 0f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        if (playerMovement != null)
+        {
+            playerMovement.DisableControl();
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+        panelMain.SetActive(false);
+        panelObjetivo.SetActive(true);
     }
 
     public void ContinueGame()
@@ -33,7 +54,17 @@ public class MenuSystem : MonoBehaviour
 
     public void RunGame()
     {
-        panelControles.SetActive(false);
+        if (panelControles != null)
+        {
+            panelControles.SetActive(false);
+        }
+
+        // Al presionar START, ocultar cursor y activar movimiento
+        if (playerMovement != null)
+        {
+            playerMovement.EnableControl();
+        }
+
         Time.timeScale = 1f;
     }
 
