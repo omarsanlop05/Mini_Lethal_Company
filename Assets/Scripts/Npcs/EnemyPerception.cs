@@ -2,17 +2,32 @@
 
 public static class EnemyPerception
 {
-    public static bool IsPlayerLookingAt(Transform player, Transform npc, float angleThreshold = 25f)
+    public static bool IsPlayerLookingAt(Transform player, Transform npc, float angleThreshold = 45f)
     {
-        Vector3 dirToNpc = (npc.position - player.position).normalized;
-        float angle = Vector3.Angle(player.forward, dirToNpc);
+        // Dirección horizontal al NPC (ignora altura)
+        Vector3 dirToNpc = npc.position - player.position;
+        dirToNpc.y = 0f;
+        if (dirToNpc.sqrMagnitude < 0.0001f) return true;
+        dirToNpc.Normalize();
+
+        // Forward horizontal del jugador (ignora pitch)
+        Vector3 fwd = player.forward;
+        fwd.y = 0f;
+        if (fwd.sqrMagnitude < 0.0001f) return false;
+        fwd.Normalize();
+
+        float angle = Vector3.Angle(fwd, dirToNpc);
         if (angle > angleThreshold) return false;
 
+        // LOS desde los "ojos" del jugador
         Vector3 origin = player.position + Vector3.up * 1.5f;
         Vector3 target = npc.position + Vector3.up * 1.5f;
-        Vector3 dir = (target - origin).normalized;
+        Vector3 rayDir = target - origin;
+        float dist = rayDir.magnitude;
+        if (dist < 0.01f) return true;
+        rayDir /= dist;
 
-        if (Physics.Raycast(origin, dir, Vector3.Distance(origin, target), LayerMask.GetMask("Obstacle")))
+        if (Physics.Raycast(origin, rayDir, dist, LayerMask.GetMask("Obstacle")))
             return false;
 
         return true;
@@ -24,35 +39,7 @@ public static class EnemyPerception
         Vector3 target = to.position + Vector3.up * 1f;
         Vector3 dir = (target - origin).normalized;
         float dist = Vector3.Distance(origin, target);
-
-        // Diagnóstico de máscara rota (una sola vez por frame, no spam)
-        if (obstacleMask.value == 0 && Time.frameCount % 60 == 0)
-        {
-            Debug.LogError("[EnemyPerception] LayerMask.GetMask(\"Obstacle\") = 0. " +
-                           "La capa 'Obstacle' no existe o el nombre no coincide exacto. " +
-                           "Revisa Project Settings → Tags and Layers.");
-        }
-
-        // Golpe contra la máscara configurada
-        if (Physics.Raycast(origin, dir, out RaycastHit hit, dist, obstacleMask))
-        {
-            if (Time.frameCount % 30 == 0)
-                Debug.Log($"[LOS] BLOQUEADO por '{hit.collider.name}' " +
-                          $"(layer '{LayerMask.LayerToName(hit.collider.gameObject.layer)}') " +
-                          $"| mask.value = {obstacleMask.value}");
-            return false;
-        }
-
-        // Diagnóstico secundario: ¿hay ALGO entre medio que la máscara no detectó?
-        if (Physics.Raycast(origin, dir, out RaycastHit hitAny, dist, ~0))
-        {
-            if (Time.frameCount % 30 == 0)
-                Debug.LogWarning($"[LOS] Libre para mask, PERO '{hitAny.collider.name}' " +
-                                 $"(layer '{LayerMask.LayerToName(hitAny.collider.gameObject.layer)}') " +
-                                 $"está entre medio. Ese collider NO está en 'Obstacle'.");
-        }
-
-        return true;
+        return !Physics.Raycast(origin, dir, dist, obstacleMask);
     }
 
     public static float PlayerNoiseLevel(Transform player, float speedThreshold = 2f)
@@ -60,7 +47,6 @@ public static class EnemyPerception
         Drive drive = player.GetComponent<Drive>();
         if (drive == null) return 0f;
         float speed = Mathf.Abs(drive.currentSpeed);
-        if (speed < speedThreshold) return 0f;
-        return speed;
+        return speed < speedThreshold ? 0f : speed;
     }
 }

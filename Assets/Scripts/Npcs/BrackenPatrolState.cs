@@ -25,7 +25,7 @@ public class BrackenPatrolState : State
         {
             case EnemyStateController.EnemyType.Thumper:  detectRadius = 20f; break;
             case EnemyStateController.EnemyType.CoilHead: detectRadius = CoilHeadChaseState.SightRadius; break;
-            default:                                      detectRadius = 10f; break;
+            default:                                      detectRadius = 25f; break;
         }
     }
 
