@@ -61,20 +61,16 @@ public class PlayerMovement : MonoBehaviour {
     private void MoveAndRotatePlayer() {
         if (mainCameraTransform == null) return;
 
-        Vector3 camForward = mainCameraTransform.forward;
-        Vector3 camRight = mainCameraTransform.right;
-        camForward.y = 0f;
-        camRight.y = 0f;
-        camForward.Normalize();
-        camRight.Normalize();
-
-        Vector3 moveDirection = camForward * moveInput.y + camRight * moveInput.x;
-
-        // Aumentamos el umbral a 0.1f para ignorar ruidos de cámara o micro-inputs
-        if (moveInput.sqrMagnitude > 0.1f && moveDirection.sqrMagnitude > 0.1f) {
-            Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);
+        // 1. Rotar el cuerpo del jugador hacia donde mira la cámara (solo eje horizontal Y)
+        Vector3 lookForward = mainCameraTransform.forward;
+        lookForward.y = 0f;
+        if (lookForward.sqrMagnitude > 0.001f) {
+            Quaternion targetRotation = Quaternion.LookRotation(lookForward);
+            rb.MoveRotation(targetRotation);
         }
+
+        // 2. Calcular dirección de movimiento relativa al jugador (adelante/atrás y lateral)
+        Vector3 moveDirection = (transform.forward * moveInput.y + transform.right * moveInput.x).normalized;
 
         Vector3 targetVelocity = moveDirection * moveSpeed;
 
