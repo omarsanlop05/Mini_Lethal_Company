@@ -48,7 +48,7 @@ public class BrackenStalkState : State
 
             if (lostTimer >= lostLimit)
             {
-                nextState = new BrackenPatrolState(npc, agent, animator, player);
+                nextState = new EnemyPatrol(npc, agent, animator, player);
                 stage = EVENT.EXIT;
                 return;
             }

@@ -70,15 +70,15 @@ public class EnemyStateController : MonoBehaviour
         {
             case EnemyType.Bracken:
                 Debug.Log($"[{name}] → instanciando BrackenPatrolState");
-                return new BrackenPatrolState(gameObject, agent, animator, player, waypoints);
+                return new EnemyPatrol(gameObject, agent, animator, player, waypoints);
 
             case EnemyType.CoilHead:
                 Debug.Log($"[{name}] → instanciando BrackenPatrolState (CoilHead)");
-                return new BrackenPatrolState(gameObject, agent, animator, player, waypoints);
+                return new EnemyPatrol(gameObject, agent, animator, player, waypoints);
 
-            //case EnemyType.EyelessDog:
-                //Debug.Log($"[{name}] → instanciando EyelessDogPatrolState");
-                //return new EyelessDogPatrolState(gameObject, agent, animator, player);
+            case EnemyType.EyelessDog:
+                Debug.Log($"[{name}] → instanciando EyelessDogPatrolState");
+                return new EnemyPatrol(gameObject, agent, animator, player, waypoints);
 
             case EnemyType.Nutcracker:
                 Debug.Log($"[{name}] → instanciando NutcrackerPatrolState");
@@ -86,7 +86,7 @@ public class EnemyStateController : MonoBehaviour
 
             case EnemyType.Thumper:
                 Debug.Log($"[{name}] → instanciando BrackenPatrolState (Thumper)");
-                return new BrackenPatrolState(gameObject, agent, animator, player, waypoints);
+                return new EnemyPatrol(gameObject, agent, animator, player, waypoints);
 
             default:
                 Debug.LogError($"[{name}] → ❌ ¡Default alcanzado! enum={enemyType}");

@@ -1,5 +1,4 @@
-﻿
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.AI;
 
 public class CoilHeadRestState : State
@@ -13,6 +12,9 @@ public class CoilHeadRestState : State
     public override void Enter()
     {
         agent.isStopped = true;
+        agent.velocity = Vector3.zero;
+        animator.speed = 1f;
+        animator.SetTrigger("isIdle");
         timer = 0f;
         base.Enter();
     }
@@ -22,8 +24,14 @@ public class CoilHeadRestState : State
         timer += Time.deltaTime;
         if (timer >= restDuration)
         {
-            nextState = new CoilHeadChaseState(npc, agent, animator, player);
+            nextState = new EnemyPatrol(npc, agent, animator, player);
             stage = EVENT.EXIT;
         }
+    }
+
+    public override void Exit()
+    {
+        animator.ResetTrigger("isIdle");
+        base.Exit();
     }
 }

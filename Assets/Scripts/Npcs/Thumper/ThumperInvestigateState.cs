@@ -30,7 +30,7 @@ public class ThumperInvestigateState : State
         else if (timer >= investigateTime)
         {
             // Vuelve a patrullar (wander libre; el Patrol del tutorial falla sin checkpoints)
-            nextState = new BrackenPatrolState(npc, agent, animator, player);
+            nextState = new EnemyPatrol(npc, agent, animator, player);
             stage = EVENT.EXIT;
         }
     }

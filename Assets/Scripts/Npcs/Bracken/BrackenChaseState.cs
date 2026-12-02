@@ -50,7 +50,7 @@ public class BrackenChaseState : State
             if (lostTimer >= lostGrace)
             {
                 // Se rinde → patrulla
-                nextState = new BrackenPatrolState(npc, agent, animator, player);
+                nextState = new EnemyPatrol(npc, agent, animator, player);
                 stage = EVENT.EXIT;
             }
         }

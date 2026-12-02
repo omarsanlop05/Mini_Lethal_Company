@@ -367,7 +367,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 17263836}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Casa_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -897,7 +897,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 60583935}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Casa_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3903,7 +3903,7 @@ GameObject:
   - component: {fileID: 301911964}
   - component: {fileID: 301911963}
   - component: {fileID: 301911962}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boquete_Salida_B
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5077,6 +5077,7 @@ Transform:
   - {fileID: 345391314}
   - {fileID: 1529811268}
   - {fileID: 808065121}
+  - {fileID: 875616441}
   m_Father: {fileID: 250359958}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &389477366
@@ -5153,7 +5154,7 @@ GameObject:
   - component: {fileID: 428089854}
   - component: {fileID: 428089853}
   - component: {fileID: 428089852}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cierre_O
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5265,7 +5266,7 @@ GameObject:
   - component: {fileID: 449609741}
   - component: {fileID: 449609740}
   - component: {fileID: 449609739}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boquete_Salida_A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5534,7 +5535,7 @@ GameObject:
   - component: {fileID: 481545764}
   - component: {fileID: 481545763}
   - component: {fileID: 481545762}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Serpentina_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6034,6 +6035,7 @@ GameObject:
   - component: {fileID: 504559805}
   - component: {fileID: 504559804}
   - component: {fileID: 504559811}
+  - component: {fileID: 504559812}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -6053,9 +6055,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6f5e4e76e6f5784d858629d057eecfa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 8
-  rotationSpeed: 15
+  walkSpeed: 4.5
+  sprintSpeed: 8.5
+  crouchSpeed: 2.2
   jumpForce: 7
+  standingHeight: 2
+  crouchHeight: 1.1
   groundCheck: {fileID: 1379962877}
   groundDistance: 0.3
   groundLayer:
@@ -6213,6 +6218,29 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 2, z: 1.4808078}
   m_Center: {x: 0, y: 0, z: 0.24040417}
+--- !u!114 &504559812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 504559803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77132b3d11883d445a709d5e7cdb1997, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerNoise
+  crouching: 0
+  useCrouchKey: 0
+  crouchKey: 306
+  walkMinSpeed: 8
+  runMinSpeed: 10
+  walkLoudness: 6
+  runLoudness: 14
+  crouchLoudness: 0
+  walkStepInterval: 0.55
+  runStepInterval: 0.32
+  logNoise: 1
 --- !u!1 &507743181
 GameObject:
   m_ObjectHideFlags: 0
@@ -6478,7 +6506,7 @@ GameObject:
   - component: {fileID: 518183968}
   - component: {fileID: 518183967}
   - component: {fileID: 518183966}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boquete_Entrada_B
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7087,7 +7115,7 @@ GameObject:
   - component: {fileID: 557213910}
   - component: {fileID: 557213912}
   - component: {fileID: 557213911}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Puerta_Falsa
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8214,7 +8242,7 @@ GameObject:
   - component: {fileID: 604022721}
   - component: {fileID: 604022720}
   - component: {fileID: 604022719}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Serpentina_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8469,7 +8497,7 @@ GameObject:
   - component: {fileID: 615443087}
   - component: {fileID: 615443086}
   - component: {fileID: 615443085}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Techo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10574,6 +10602,7 @@ Transform:
   - {fileID: 465815627}
   - {fileID: 367547591}
   - {fileID: 1370381486}
+  - {fileID: 1953149890}
   m_Father: {fileID: 250359958}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &802487309
@@ -11655,6 +11684,115 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 865582646}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &875616440
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 384141275}
+    m_Modifications:
+    - target: {fileID: 697083193639641542, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 504559810}
+    - target: {fileID: 4741314212052113294, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4741314212052113294, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4741314212052113294, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4741314212052113294, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4741314212052113294, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4741314212052113294, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4741314212052113294, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4741314212052113294, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4741314212052113294, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4741314212052113294, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454653651399153182, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 504559810}
+    - target: {fileID: 5454653651399153182, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: waypoints.Array.size
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454653651399153182, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: 'waypoints.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2064918356}
+    - target: {fileID: 5454653651399153182, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: 'waypoints.Array.data[1]'
+      value: 
+      objectReference: {fileID: 728919936}
+    - target: {fileID: 5454653651399153182, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: 'waypoints.Array.data[2]'
+      value: 
+      objectReference: {fileID: 593353874}
+    - target: {fileID: 5454653651399153182, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: 'waypoints.Array.data[3]'
+      value: 
+      objectReference: {fileID: 398997671}
+    - target: {fileID: 5454653651399153182, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: 'waypoints.Array.data[4]'
+      value: 
+      objectReference: {fileID: 153826234}
+    - target: {fileID: 5454653651399153182, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: 'waypoints.Array.data[5]'
+      value: 
+      objectReference: {fileID: 300099718}
+    - target: {fileID: 5454653651399153182, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: 'waypoints.Array.data[6]'
+      value: 
+      objectReference: {fileID: 1482530714}
+    - target: {fileID: 5454653651399153182, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: 'waypoints.Array.data[7]'
+      value: 
+      objectReference: {fileID: 109252574}
+    - target: {fileID: 8027209066755259822, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      propertyPath: m_Name
+      value: 'EyelessDog '
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8027209066755259822, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1884689148}
+  m_SourcePrefab: {fileID: 100100000, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+--- !u!4 &875616441 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4741314212052113294, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+  m_PrefabInstance: {fileID: 875616440}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &883953790
 GameObject:
   m_ObjectHideFlags: 0
@@ -12708,7 +12846,7 @@ GameObject:
   - component: {fileID: 969387437}
   - component: {fileID: 969387436}
   - component: {fileID: 969387435}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cuerpo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13562,7 +13700,7 @@ GameObject:
   - component: {fileID: 1072380920}
   - component: {fileID: 1072380919}
   - component: {fileID: 1072380918}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pilar_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14238,7 +14376,7 @@ GameObject:
   - component: {fileID: 1123831228}
   - component: {fileID: 1123831230}
   - component: {fileID: 1123831229}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Puerta_Falsa
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14329,7 +14467,7 @@ GameObject:
   - component: {fileID: 1124567332}
   - component: {fileID: 1124567331}
   - component: {fileID: 1124567330}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pilar_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14441,7 +14579,7 @@ GameObject:
   - component: {fileID: 1124617825}
   - component: {fileID: 1124617824}
   - component: {fileID: 1124617823}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pilar_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15507,7 +15645,7 @@ GameObject:
   - component: {fileID: 1183025190}
   - component: {fileID: 1183025189}
   - component: {fileID: 1183025188}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pilar_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19773,7 +19911,7 @@ GameObject:
   - component: {fileID: 1578720616}
   - component: {fileID: 1578720618}
   - component: {fileID: 1578720617}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Parche_Zona
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21567,7 +21705,7 @@ GameObject:
   - component: {fileID: 1739990543}
   - component: {fileID: 1739990542}
   - component: {fileID: 1739990541}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cierre_E
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23324,7 +23462,7 @@ GameObject:
   - component: {fileID: 1874592993}
   - component: {fileID: 1874592992}
   - component: {fileID: 1874592991}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Serpentina_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23600,6 +23738,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1883540143}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1884689140 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8027209066755259822, guid: 3223ab325c706dc48b36098eea8a3efa, type: 3}
+  m_PrefabInstance: {fileID: 875616440}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1884689148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1884689140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a6aabc2d3364d849bd5a1033152678a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyelessDogBrain
+  hearingMultiplier: 3
+  attackTriggerDistance: 12
+  patrolSpeed: 2
+  alertSpeed: 4.5
+  lungeSpeed: 14
+  alertWaitTime: 4
+  roarDuration: 0.8
+  contactRange: 1.5
+  maxVerticalReach: 1.2
+  damage: 100
+  roarAudio: {fileID: 0}
+  hasUnprocessedNoise: 0
+  lastNoisePos: {x: 0, y: 0, z: 0}
+  waypoints: []
 --- !u!1 &1893615739
 GameObject:
   m_ObjectHideFlags: 0
@@ -23876,7 +24045,7 @@ GameObject:
   - component: {fileID: 1923036366}
   - component: {fileID: 1923036365}
   - component: {fileID: 1923036364}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Techo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23988,7 +24157,7 @@ GameObject:
   - component: {fileID: 1926253388}
   - component: {fileID: 1926253387}
   - component: {fileID: 1926253386}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Serpentina_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24345,6 +24514,136 @@ Transform:
   m_Children: []
   m_Father: {fileID: 502829604}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1953149889
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 786683880}
+    m_Modifications:
+    - target: {fileID: 3277984828197713338, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 504559810}
+    - target: {fileID: 3277984828197713338, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: waypoints.Array.size
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 3277984828197713338, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: 'waypoints.Array.data[0]'
+      value: 
+      objectReference: {fileID: 859395343}
+    - target: {fileID: 3277984828197713338, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: 'waypoints.Array.data[1]'
+      value: 
+      objectReference: {fileID: 688562875}
+    - target: {fileID: 3277984828197713338, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: 'waypoints.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2061786874}
+    - target: {fileID: 3277984828197713338, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: 'waypoints.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1612257643}
+    - target: {fileID: 3277984828197713338, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: 'waypoints.Array.data[4]'
+      value: 
+      objectReference: {fileID: 662158303}
+    - target: {fileID: 3277984828197713338, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: 'waypoints.Array.data[5]'
+      value: 
+      objectReference: {fileID: 688870978}
+    - target: {fileID: 3277984828197713338, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: 'waypoints.Array.data[6]'
+      value: 
+      objectReference: {fileID: 738647085}
+    - target: {fileID: 3277984828197713338, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: 'waypoints.Array.data[7]'
+      value: 
+      objectReference: {fileID: 1519626070}
+    - target: {fileID: 3277984828197713338, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: 'waypoints.Array.data[8]'
+      value: 
+      objectReference: {fileID: 847748641}
+    - target: {fileID: 3277984828197713338, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: 'waypoints.Array.data[9]'
+      value: 
+      objectReference: {fileID: 983036783}
+    - target: {fileID: 3277984828197713338, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: 'waypoints.Array.data[10]'
+      value: 
+      objectReference: {fileID: 75387833}
+    - target: {fileID: 3277984828197713338, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: 'waypoints.Array.data[11]'
+      value: 
+      objectReference: {fileID: 1407677287}
+    - target: {fileID: 3277984828197713338, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: 'waypoints.Array.data[12]'
+      value: 
+      objectReference: {fileID: 1880036095}
+    - target: {fileID: 3277984828197713338, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: 'waypoints.Array.data[13]'
+      value: 
+      objectReference: {fileID: 1248761663}
+    - target: {fileID: 3551582027432226056, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3551582027432226056, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3551582027432226056, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3551582027432226056, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3551582027432226056, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3551582027432226056, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3551582027432226056, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3551582027432226056, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3551582027432226056, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3551582027432226056, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5031085412917716825, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: m_Name
+      value: CoilHead
+      objectReference: {fileID: 0}
+    - target: {fileID: 5197181038510578986, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 504559810}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+--- !u!4 &1953149890 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3551582027432226056, guid: 8ab4d2d74bb96854f8a98a504d622dd4, type: 3}
+  m_PrefabInstance: {fileID: 1953149889}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1955885284
 GameObject:
   m_ObjectHideFlags: 0
@@ -25557,7 +25856,7 @@ GameObject:
   - component: {fileID: 2101682983}
   - component: {fileID: 2101682982}
   - component: {fileID: 2101682981}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Serpentina_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25837,7 +26136,7 @@ GameObject:
   - component: {fileID: 2120328101}
   - component: {fileID: 2120328100}
   - component: {fileID: 2120328099}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boquete_Entrada_A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25949,7 +26248,7 @@ GameObject:
   - component: {fileID: 2125903016}
   - component: {fileID: 2125903015}
   - component: {fileID: 2125903014}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cuerpo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26175,7 +26474,7 @@ GameObject:
   - component: {fileID: 2139435113}
   - component: {fileID: 2139435112}
   - component: {fileID: 2139435111}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Serpentina_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
