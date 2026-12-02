@@ -6,11 +6,11 @@ public class CoilHeadChaseState : State
     public const float SightRadius = 15f;   // distancia máxima a la que te ve (con LOS)
 
     private float chaseTimer = 0f;
-    private float maxChaseTime = 35f;
+    private float maxChaseTime = 15f;
 
     private Vector3 lastSeenPosition;
     private float lostTimer = 0f;
-    private float lostGrace = 3f;           // segundos sin verte antes de rendirse
+    private float lostGrace = 0.3f;           // segundos sin verte antes de rendirse
 
     public CoilHeadChaseState(GameObject _npc, NavMeshAgent _agent, Animator _anim, Transform _player)
         : base(_npc, _agent, _anim, _player) { name = STATE.PURSUE; }
@@ -18,7 +18,7 @@ public class CoilHeadChaseState : State
     public override void Enter()
     {
         agent.isStopped = false;
-        agent.speed = 8f;
+        agent.speed = 2f;
         chaseTimer = 0f;
         lostTimer = 0f;
         lastSeenPosition = player.position;
