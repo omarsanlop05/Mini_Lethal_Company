@@ -6,7 +6,7 @@ public class ThumperStunnedState : State
     private float stunDuration = 1.0f; // Se detiene por 1 segundo
     private float timer = 0f;
 
-    public ThumperStunnedState(GameObject _npc, NavMeshAgent _agent, Animator _anim, Transform _player, Transform[] _waypoints = null)
+    public ThumperStunnedState(GameObject _npc, NavMeshAgent _agent, Animator _anim, Transform _player)
         : base(_npc, _agent, _anim, _player)
     {
         name = STATE.SLEEP;
@@ -42,7 +42,7 @@ public class ThumperStunnedState : State
             else
             {
                 // Si no lo ve, vuelve a su patrullaje
-                nextState = new BrackenPatrolState(npc, agent, animator, player, _waypoints);
+                nextState = new BrackenPatrolState(npc, agent, animator, player);
             }
             stage = EVENT.EXIT;
         }
