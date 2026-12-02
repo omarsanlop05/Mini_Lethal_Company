@@ -69,8 +69,16 @@ public class PlayerMovement : MonoBehaviour {
             rb.MoveRotation(targetRotation);
         }
 
-        // 2. Calcular dirección de movimiento relativa al jugador (adelante/atrás y lateral)
+        // 2. Calcular dirección de movimiento deseada
         Vector3 moveDirection = (transform.forward * moveInput.y + transform.right * moveInput.x).normalized;
+
+        // 3. Evitar empujar directamente contra paredes (elimina la vibración al chocar)
+        if (moveDirection.sqrMagnitude > 0.01f) {
+            if (rb.SweepTest(moveDirection, out RaycastHit hit, 0.15f, QueryTriggerInteraction.Ignore)) {
+                // Proyecta el movimiento a lo largo de la pared para deslizarse suavemente
+                moveDirection = Vector3.ProjectOnPlane(moveDirection, hit.normal).normalized;
+            }
+        }
 
         Vector3 targetVelocity = moveDirection * moveSpeed;
 
