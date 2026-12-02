@@ -76,9 +76,9 @@ public class EnemyStateController : MonoBehaviour
                 Debug.Log($"[{name}] → instanciando BrackenPatrolState (CoilHead)");
                 return new BrackenPatrolState(gameObject, agent, animator, player, waypoints);
 
-            case EnemyType.EyelessDog:
-                Debug.Log($"[{name}] → instanciando EyelessDogPatrolState");
-                return new EyelessDogPatrolState(gameObject, agent, animator, player);
+            //case EnemyType.EyelessDog:
+                //Debug.Log($"[{name}] → instanciando EyelessDogPatrolState");
+                //return new EyelessDogPatrolState(gameObject, agent, animator, player);
 
             case EnemyType.Nutcracker:
                 Debug.Log($"[{name}] → instanciando NutcrackerPatrolState");

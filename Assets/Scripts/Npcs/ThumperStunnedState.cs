@@ -42,7 +42,7 @@ public class ThumperStunnedState : State
             else
             {
                 // Si no lo ve, vuelve a su patrullaje
-                nextState = new BrackenPatrolState(npc, agent, animator, player, _waypoints);
+                // nextState = new BrackenPatrolState(npc, agent, animator, player, _waypoints);
             }
             stage = EVENT.EXIT;
         }
