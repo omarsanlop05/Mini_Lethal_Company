@@ -59,4 +59,10 @@ public class BrackenRetreatState : State
             stage = EVENT.EXIT;
         }
     }
+
+    public override void Exit()
+    {
+        animator.ResetTrigger("isWalking");
+        base.Exit();
+    }
 }

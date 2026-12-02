@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5803872734462487098}
   - component: {fileID: 764547558503723514}
   - component: {fileID: 3277984828197713338}
+  - component: {fileID: 5197181038510578986}
   m_Layer: 0
   m_Name: CoilHead
   m_TagString: Untagged
@@ -31,7 +32,7 @@ Transform:
   m_GameObject: {fileID: 5031085412917716825}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.06473, y: 1.3092299, z: -6.3}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -174,3 +175,18 @@ MonoBehaviour:
   enemyType: 1
   player: {fileID: 0}
   playerTag: Player
+--- !u!114 &5197181038510578986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5031085412917716825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c89440739c4afcd4e9b3e4021e2a4012, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LOSDebug
+  player: {fileID: 0}
+  colorLibre: {r: 0, g: 1, b: 0, a: 1}
+  colorBloqueado: {r: 1, g: 0, b: 0, a: 1}

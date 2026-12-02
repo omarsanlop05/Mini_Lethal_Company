@@ -52,7 +52,7 @@ public class EnemyStateController : MonoBehaviour
         Debug.Log($"[{name}] ✅ Estado creado: {currentState.GetType().Name} | " +
                   $"OnNavMesh: {agent.isOnNavMesh} | isStopped: {agent.isStopped} | speed: {agent.speed}");
 
-        currentState.Enter();
+        //currentState.Enter();
     }
 
     void Update()

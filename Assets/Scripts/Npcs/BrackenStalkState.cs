@@ -5,9 +5,9 @@ public class BrackenStalkState : State
 {
     private float stareTimer = 0f;
     private float glanceMin = 0.3f;        // mirada directa mínima -> huye (Retreat)
-    private float ambushDistance = 5f;     // si NO lo ves y está a menos de esto (con LOS) -> te ataca por la espalda
+    private float ambushDistance = 1.5f;     // si NO lo ves y está a menos de esto (con LOS) -> te ataca por la espalda
     private float lostTimer = 0f;
-    private float lostLimit = 0.1f;          // segundos sin verte NI que te mire -> patrol
+    private float lostLimit = 5f;          // segundos sin verte NI que te mire -> patrol
 
     public BrackenStalkState(GameObject _npc, NavMeshAgent _agent, Animator _anim, Transform _player)
         : base(_npc, _agent, _anim, _player) { name = STATE.PURSUE; }
@@ -15,7 +15,7 @@ public class BrackenStalkState : State
     public override void Enter()
     {
         agent.isStopped = false;
-        agent.speed = 0.5f;
+        agent.speed = 2f;
         stareTimer = 0f;
         lostTimer = 0f;
         animator.SetTrigger("isWalking");
