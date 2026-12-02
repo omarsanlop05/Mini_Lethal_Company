@@ -1,17 +1,25 @@
 // Colocar en: Assets/Editor/MapaEnemigosGenerator.cs
 // Uso: menú  Tools > Generar Mapa de Enemigos
 // Unity 6 (URP). Escala: 1 unidad = 1 metro.
+//
+// v2:
+//  - Cada zona tiene su PROPIO NavMeshSurface (y su propio asset NavMeshData),
+//    limitado al volumen de la zona. Entre zonas y en el hub no hay NavMesh,
+//    por lo que un agente no puede cruzar de una zona a otra.
+//  - Todas las zonas tienen un grupo de waypoints de patrulla (Waypoints_<Enemigo>).
 
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.AI;
 
 public static class MapaEnemigosGenerator
 {
     const string SceneFolder = "Assets/Scenes";
     const string ScenePath = "Assets/Scenes/MapaEnemigos.unity";
     const string MatFolder = "Assets/Scenes/MapaEnemigos_Materiales";
+    const string NavFolder = "Assets/Scenes/MapaEnemigos_NavMesh";
 
     const float GroundSize = 320f;   // lado del suelo
     const float ZoneRadius = 95f;    // distancia de cada zona al centro
@@ -20,6 +28,7 @@ public static class MapaEnemigosGenerator
 
     static Dictionary<string, Material> matCache;
     static System.Random rng;
+    static List<Transform> zones;
 
     // ───────────────────────── ENTRADA ─────────────────────────
 
@@ -30,8 +39,10 @@ public static class MapaEnemigosGenerator
 
         EnsureFolder(SceneFolder);
         EnsureFolder(MatFolder);
+        EnsureFolder(NavFolder);
 
         matCache = new Dictionary<string, Material>();
+        zones = new List<Transform>();
         rng = new System.Random(12345); // semilla fija: mismo mapa siempre
 
         var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
@@ -49,7 +60,10 @@ public static class MapaEnemigosGenerator
         BuildSordo(CreateZone(root, "ZONA_5_PerseguidorSordo", 4, new Color(0.48f, 0.38f, 0.58f)));
 
         SetupLightAndCamera();
-        BakeNavMesh(root);
+
+        // Un NavMesh independiente por zona (después de crear toda la geometría)
+        bool navOk = BakeZoneNavMeshes();
+        if (navOk) ValidatePoints(root);
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene, ScenePath);
@@ -67,7 +81,7 @@ public static class MapaEnemigosGenerator
         g.SetParent(root, false);
 
         // Suelo plano: la cara superior queda exactamente en y = 0
-        var ground = Prim(PrimitiveType.Cube, "Suelo", g, 0, -1f, 0,
+        Prim(PrimitiveType.Cube, "Suelo", g, 0, -1f, 0,
             new Vector3(GroundSize, 1f, GroundSize), Mat("Suelo", new Color(0.36f, 0.46f, 0.30f)));
 
         float h = GroundSize / 2f;
@@ -106,6 +120,8 @@ public static class MapaEnemigosGenerator
         // Parche de color sin collider para identificar la zona
         Prim(PrimitiveType.Cube, "Parche_Zona", z, 0, 0, 0,
             new Vector3(ZoneSize, 0.02f, ZoneSize), Mat("Parche_" + name, patchColor), false);
+
+        zones.Add(z);
         return z;
     }
 
@@ -115,17 +131,26 @@ public static class MapaEnemigosGenerator
 
     static void BuildAcechador(Transform z)
     {
-        var houses = new List<Vector2> { new Vector2(-26, 26), new Vector2(26, -26) };
         House(z, "Casa_1", -26, 26, 8, 5, 8, 15);
         House(z, "Casa_2", 26, -26, 8, 5, 8, -20);
 
-        var avoid = new List<Vector2>(houses) { Vector2.zero };
-        foreach (var p in Scatter(26, 31, 7f, avoid, 8f))
+        // Ruta de patrulla (bucle alrededor del bosque)
+        var route = new[]
+        {
+            new Vector2(-20, -20), new Vector2(0, -24), new Vector2(22, -12), new Vector2(24, 12),
+            new Vector2(8, 24), new Vector2(-14, 14), new Vector2(-26, 0)
+        };
+        Waypoints(z, "Acechador", route);
+
+        // Zonas a evitar al colocar vegetación: x, z, radio
+        var avoid = new List<Vector3> { new Vector3(-26, 26, 8), new Vector3(26, -26, 8), new Vector3(0, 0, 4) };
+        AddAvoid(avoid, route, 4f);
+
+        foreach (var p in Scatter(26, 31, 7f, avoid))
             Tree(z, p.x, p.y);
 
         var rock = Mat("Roca", new Color(0.4f, 0.4f, 0.4f));
-        var rockAvoid = new List<Vector2>(avoid);
-        foreach (var p in Scatter(8, 30, 9f, rockAvoid, 6f))
+        foreach (var p in Scatter(8, 30, 9f, avoid))
             Prim(PrimitiveType.Cube, "Roca", z, p.x, 0, p.y,
                 new Vector3(R(1.8f, 3f), R(1.2f, 2f), R(1.8f, 3f)), rock, true, R(0, 180));
 
@@ -168,6 +193,17 @@ public static class MapaEnemigosGenerator
         Prim(PrimitiveType.Cube, "Pilar_3", z, 30, 0, 6, new Vector3(1.5f, WallH, 1.5f), pil);
         Prim(PrimitiveType.Cube, "Pilar_4", z, -31, 0, 4, new Vector3(1.5f, WallH, 1.5f), pil);
 
+        // Ruta de patrulla: entra por el boquete sur, recorre toda la serpentina
+        // y sale por el boquete norte. El último -> primer waypoint (cierre del
+        // bucle) lo resuelve el NavMesh rodeando el exterior.
+        Waypoints(z, "Maniqui", new[]
+        {
+            new Vector2(20, -30), new Vector2(20, -20), new Vector2(20, -12), new Vector2(-19, -12),
+            new Vector2(-19, -6), new Vector2(19, -6), new Vector2(19, 0), new Vector2(-19, 0),
+            new Vector2(-19, 6), new Vector2(19, 6), new Vector2(19, 12), new Vector2(-19, 12),
+            new Vector2(-19, 20), new Vector2(-20, 30)
+        });
+
         Marker(z, "EnemySpawn_Maniqui", 0, 0, "sv_label_2");
     }
 
@@ -181,18 +217,27 @@ public static class MapaEnemigosGenerator
         Refuge(z, "Refugio_Alto_2", 20, 20, 180);
         House(z, "Casa_1", -24, 24, 8, 5, 8, 90);
 
-        var avoid = new List<Vector2>
+        // Puntos de deambulación (el estado Pasivo se mueve de forma errática)
+        var route = new[]
         {
-            new Vector2(-18, -18), new Vector2(20, 20), new Vector2(-24, 24), Vector2.zero
+            new Vector2(-26, 2), new Vector2(-10, -8), new Vector2(8, -4), new Vector2(26, -6),
+            new Vector2(14, -26), new Vector2(-8, -28), new Vector2(-6, 16), new Vector2(8, 28)
         };
+        Waypoints(z, "DepredadorCiego", route);
+
+        var avoid = new List<Vector3>
+        {
+            new Vector3(-18, -18, 7), new Vector3(20, 20, 7), new Vector3(-24, 24, 8), new Vector3(0, 0, 4)
+        };
+        AddAvoid(avoid, route, 2.5f);
 
         var barrel = Mat("Barril", new Color(0.2f, 0.35f, 0.6f));
-        foreach (var p in Scatter(14, 31, 6f, avoid, 7f))
+        foreach (var p in Scatter(14, 31, 6f, avoid))
             Prim(PrimitiveType.Cylinder, "Barril_Ruido", z, p.x, 0, p.y,
                 new Vector3(0.6f, 0.55f, 0.6f), barrel);
 
         var crate = Mat("Caja", new Color(0.6f, 0.45f, 0.25f));
-        foreach (var p in Scatter(8, 31, 6f, avoid, 7f))
+        foreach (var p in Scatter(8, 31, 6f, avoid))
             Prim(PrimitiveType.Cube, "Caja_Ruido", z, p.x, 0, p.y,
                 new Vector3(0.6f, 0.6f, 0.6f), crate, true, R(0, 90));
 
@@ -220,15 +265,11 @@ public static class MapaEnemigosGenerator
 
     static void BuildCentinela(Transform z)
     {
-        var wp = new GameObject("Waypoints_Centinela").transform;
-        wp.SetParent(z, false);
-        Vector2[] pts =
+        Waypoints(z, "Centinela", new[]
         {
             new Vector2(22, 22), new Vector2(0, 22), new Vector2(-22, 22), new Vector2(-22, 0),
             new Vector2(-22, -22), new Vector2(0, -22), new Vector2(22, -22), new Vector2(22, 0)
-        };
-        for (int i = 0; i < pts.Length; i++)
-            Marker(wp, "WP_" + i.ToString("00"), pts[i].x, pts[i].y, "sv_icon_dot3_pix16_gizmo");
+        });
 
         var cover = Mat("Cobertura", new Color(0.45f, 0.45f, 0.4f));
         // x, z, rotación Y
@@ -281,16 +322,12 @@ public static class MapaEnemigosGenerator
         House(z, "Casa_1", -27, -27, 7, 4.5f, 7, 0);
         House(z, "Casa_2", 28, -24, 7, 4.5f, 7, 0);
 
-        // Ruta de patrulla
-        var wp = new GameObject("Waypoints_Sordo").transform;
-        wp.SetParent(z, false);
-        Vector2[] pts =
+        // Ruta de patrulla: recorre el carril recto y regresa por el borde exterior
+        Waypoints(z, "PerseguidorSordo", new[]
         {
-            new Vector2(-28, 18), new Vector2(28, 18), new Vector2(33, 18),
-            new Vector2(33, -14), new Vector2(-33, -14), new Vector2(-33, 18)
-        };
-        for (int i = 0; i < pts.Length; i++)
-            Marker(wp, "WP_" + i.ToString("00"), pts[i].x, pts[i].y, "sv_icon_dot3_pix16_gizmo");
+            new Vector2(-28, 18), new Vector2(28, 18), new Vector2(32, 18),
+            new Vector2(32, -14), new Vector2(-32, -14), new Vector2(-32, 18)
+        });
 
         Marker(z, "EnemySpawn_PerseguidorSordo", -28, 18, "sv_label_5");
     }
@@ -314,6 +351,115 @@ public static class MapaEnemigosGenerator
     {
         Prim(PrimitiveType.Cylinder, "Arbol_Tronco", parent, x, 0, zz, new Vector3(0.5f, 2f, 0.5f), Mat("Tronco", new Color(0.35f, 0.22f, 0.12f)));
         Prim(PrimitiveType.Sphere, "Arbol_Copa", parent, x, 3.2f, zz, new Vector3(3.5f, 3.5f, 3.5f), Mat("Hojas", new Color(0.15f, 0.38f, 0.15f)), false);
+    }
+
+    // ───────────────────── WAYPOINTS ─────────────────────
+
+    // Crea el grupo "Waypoints_<enemigo>" con hijos WP_00, WP_01... en orden de patrulla.
+    // Coordenadas locales a la zona (x, z).
+    static Transform Waypoints(Transform zone, string enemyName, Vector2[] points)
+    {
+        var group = new GameObject("Waypoints_" + enemyName).transform;
+        group.SetParent(zone, false);
+        for (int i = 0; i < points.Length; i++)
+            Marker(group, "WP_" + i.ToString("00"), points[i].x, points[i].y, "sv_icon_dot3_pix16_gizmo");
+        return group;
+    }
+
+    static void AddAvoid(List<Vector3> avoid, Vector2[] points, float radius)
+    {
+        foreach (var p in points) avoid.Add(new Vector3(p.x, p.y, radius));
+    }
+
+    // ───────────────────── NAVMESH POR ZONA ─────────────────────
+
+    static bool BakeZoneNavMeshes()
+    {
+        var surfaceType = System.Type.GetType("Unity.AI.Navigation.NavMeshSurface, Unity.AI.Navigation");
+        if (surfaceType == null)
+        {
+            Debug.LogWarning("Paquete 'AI Navigation' no encontrado. Instálalo desde Package Manager " +
+                             "(com.unity.ai.navigation) y vuelve a ejecutar Tools > Generar Mapa de Enemigos.");
+            return false;
+        }
+
+        foreach (var zone in zones)
+        {
+            var go = new GameObject("NavMesh_" + zone.name);
+            go.transform.SetParent(zone, false);
+
+            var surface = go.AddComponent(surfaceType);
+
+            // Solo recoge la geometría que cae dentro del volumen de ESTA zona.
+            // Se usan los colliders (no los meshes), así los parches y copas decorativas no cuentan.
+            SetMember(surface, "collectObjects", "Volume");
+            SetMember(surface, "useGeometry", "PhysicsColliders");
+            SetMember(surface, "center", new Vector3(0, 2f, 0));
+            SetMember(surface, "size", new Vector3(ZoneSize, 10f, ZoneSize));
+
+            var build = surfaceType.GetMethod("BuildNavMesh");
+            if (build != null) build.Invoke(surface, null);
+
+            // Guardar el NavMeshData como asset propio de la zona
+            try
+            {
+                var prop = surfaceType.GetProperty("navMeshData");
+                var data = prop != null ? prop.GetValue(surface) as Object : null;
+                if (data != null && !AssetDatabase.Contains(data))
+                {
+                    string path = NavFolder + "/NavMesh_" + zone.name + ".asset";
+                    AssetDatabase.DeleteAsset(path);
+                    AssetDatabase.CreateAsset(data, path);
+                }
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogWarning("No se pudo guardar el NavMeshData de " + zone.name + ": " + e.Message);
+            }
+        }
+        return true;
+    }
+
+    // Comprueba que spawns y waypoints quedaron sobre el NavMesh de su zona
+    static void ValidatePoints(Transform root)
+    {
+        int total = 0, bad = 0;
+        foreach (var t in root.GetComponentsInChildren<Transform>(true))
+        {
+            if (!(t.name.StartsWith("WP_") || t.name.StartsWith("EnemySpawn_"))) continue;
+            total++;
+            if (!NavMesh.SamplePosition(t.position, out _, 1.5f, NavMesh.AllAreas))
+            {
+                bad++;
+                Debug.LogWarning("Punto fuera del NavMesh: " + t.parent.name + "/" + t.name, t);
+            }
+        }
+        Debug.Log("Validación NavMesh: " + (total - bad) + "/" + total + " puntos (spawns + waypoints) sobre el NavMesh.");
+    }
+
+    static bool SetMember(object obj, string name, object value)
+    {
+        var type = obj.GetType();
+        var p = type.GetProperty(name);
+        if (p != null && p.CanWrite)
+        {
+            p.SetValue(obj, Coerce(p.PropertyType, value));
+            return true;
+        }
+        var f = type.GetField(name);
+        if (f != null)
+        {
+            f.SetValue(obj, Coerce(f.FieldType, value));
+            return true;
+        }
+        Debug.LogWarning("NavMeshSurface: no se encontró el miembro '" + name + "'.");
+        return false;
+    }
+
+    static object Coerce(System.Type t, object v)
+    {
+        if (t.IsEnum && v is string s) return System.Enum.Parse(t, s);
+        return v;
     }
 
     // ───────────────────── UTILIDADES ─────────────────────
@@ -373,17 +519,21 @@ public static class MapaEnemigosGenerator
         return m;
     }
 
-    static List<Vector2> Scatter(int count, float half, float minDist, List<Vector2> avoid, float avoidRadius)
+    // avoid: (x, z, radio). Devuelve puntos (x, z) separados al menos minDist entre sí.
+    static List<Vector2> Scatter(int count, float half, float minDist, List<Vector3> avoid)
     {
         var pts = new List<Vector2>();
         int tries = 0;
-        while (pts.Count < count && tries < 5000)
+        while (pts.Count < count && tries < 8000)
         {
             tries++;
             var p = new Vector2(R(-half, half), R(-half, half));
             bool ok = true;
-            foreach (var a in avoid) if (Vector2.Distance(a, p) < avoidRadius) { ok = false; break; }
-            if (ok) foreach (var q in pts) if (Vector2.Distance(q, p) < minDist) { ok = false; break; }
+            foreach (var a in avoid)
+                if (Vector2.Distance(new Vector2(a.x, a.y), p) < a.z) { ok = false; break; }
+            if (ok)
+                foreach (var q in pts)
+                    if (Vector2.Distance(q, p) < minDist) { ok = false; break; }
             if (ok) pts.Add(p);
         }
         return pts;
@@ -411,25 +561,5 @@ public static class MapaEnemigosGenerator
             cam.transform.position = new Vector3(0, 1.7f, 0);
             cam.transform.rotation = Quaternion.identity;
         }
-    }
-
-    // NavMesh vía reflexión: funciona si tienes el paquete AI Navigation instalado
-    static void BakeNavMesh(Transform root)
-    {
-        var t = System.Type.GetType("Unity.AI.Navigation.NavMeshSurface, Unity.AI.Navigation");
-        if (t == null)
-        {
-            Debug.LogWarning("Paquete 'AI Navigation' no encontrado. Instálalo desde Package Manager " +
-                             "y añade un NavMeshSurface al objeto 'NavMesh' para hornear la navegación.");
-            var empty = new GameObject("NavMesh");
-            empty.transform.SetParent(root, false);
-            return;
-        }
-
-        var go = new GameObject("NavMesh");
-        go.transform.SetParent(root, false);
-        var surface = go.AddComponent(t);
-        var build = t.GetMethod("BuildNavMesh");
-        if (build != null) build.Invoke(surface, null);
     }
 }
