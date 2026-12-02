@@ -11,6 +11,7 @@ public class EnemyStateController : MonoBehaviour
     [Header("Referencias")]
     public Transform player;
     public string playerTag = "Player";
+    public Transform[] waypoints;
 
     private NavMeshAgent agent;
     private Animator animator;
@@ -69,11 +70,11 @@ public class EnemyStateController : MonoBehaviour
         {
             case EnemyType.Bracken:
                 Debug.Log($"[{name}] → instanciando BrackenPatrolState");
-                return new BrackenPatrolState(gameObject, agent, animator, player);
+                return new BrackenPatrolState(gameObject, agent, animator, player, waypoints);
 
             case EnemyType.CoilHead:
                 Debug.Log($"[{name}] → instanciando BrackenPatrolState (CoilHead)");
-                return new BrackenPatrolState(gameObject, agent, animator, player);
+                return new BrackenPatrolState(gameObject, agent, animator, player, waypoints);
 
             case EnemyType.EyelessDog:
                 Debug.Log($"[{name}] → instanciando EyelessDogPatrolState");
@@ -85,7 +86,7 @@ public class EnemyStateController : MonoBehaviour
 
             case EnemyType.Thumper:
                 Debug.Log($"[{name}] → instanciando BrackenPatrolState (Thumper)");
-                return new BrackenPatrolState(gameObject, agent, animator, player);
+                return new BrackenPatrolState(gameObject, agent, animator, player, waypoints);
 
             default:
                 Debug.LogError($"[{name}] → ❌ ¡Default alcanzado! enum={enemyType}");

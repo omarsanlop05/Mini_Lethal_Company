@@ -11098,6 +11098,38 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 504559810}
+    - target: {fileID: 1193078788904024615, guid: 682f19cc964753b48a825bfc59be3ccd, type: 3}
+      propertyPath: waypoints.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1193078788904024615, guid: 682f19cc964753b48a825bfc59be3ccd, type: 3}
+      propertyPath: 'waypoints.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1879868674}
+    - target: {fileID: 1193078788904024615, guid: 682f19cc964753b48a825bfc59be3ccd, type: 3}
+      propertyPath: 'waypoints.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1399695362}
+    - target: {fileID: 1193078788904024615, guid: 682f19cc964753b48a825bfc59be3ccd, type: 3}
+      propertyPath: 'waypoints.Array.data[2]'
+      value: 
+      objectReference: {fileID: 576733445}
+    - target: {fileID: 1193078788904024615, guid: 682f19cc964753b48a825bfc59be3ccd, type: 3}
+      propertyPath: 'waypoints.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1895159148}
+    - target: {fileID: 1193078788904024615, guid: 682f19cc964753b48a825bfc59be3ccd, type: 3}
+      propertyPath: 'waypoints.Array.data[4]'
+      value: 
+      objectReference: {fileID: 1919558921}
+    - target: {fileID: 1193078788904024615, guid: 682f19cc964753b48a825bfc59be3ccd, type: 3}
+      propertyPath: 'waypoints.Array.data[5]'
+      value: 
+      objectReference: {fileID: 1676825049}
+    - target: {fileID: 1193078788904024615, guid: 682f19cc964753b48a825bfc59be3ccd, type: 3}
+      propertyPath: 'waypoints.Array.data[6]'
+      value: 
+      objectReference: {fileID: 53095869}
     - target: {fileID: 3622405544730134783, guid: 682f19cc964753b48a825bfc59be3ccd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
