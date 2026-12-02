@@ -977,7 +977,7 @@ Transform:
   m_GameObject: {fileID: 80020715}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 32, y: 0, z: -14}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1187,7 +1187,7 @@ GameObject:
   - component: {fileID: 106199855}
   - component: {fileID: 106199854}
   - component: {fileID: 106199853}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cuerpo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1531,7 +1531,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 128900165}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Casa_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3557,7 +3557,7 @@ GameObject:
   - component: {fileID: 282740071}
   - component: {fileID: 282740070}
   - component: {fileID: 282740069}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Slalom_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5103,7 +5103,7 @@ Transform:
   m_GameObject: {fileID: 389477366}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 32, y: 0, z: 18}
+  m_LocalPosition: {x: 32, y: 0, z: -14}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5376,7 +5376,7 @@ GameObject:
   - component: {fileID: 465675607}
   - component: {fileID: 465675606}
   - component: {fileID: 465675605}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Slalom_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6015,6 +6015,7 @@ Transform:
   - {fileID: 1810122712}
   - {fileID: 1935415171}
   - {fileID: 319186241}
+  - {fileID: 1804722173}
   m_Father: {fileID: 250359958}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &504559803
@@ -7301,7 +7302,7 @@ GameObject:
   - component: {fileID: 568713728}
   - component: {fileID: 568713730}
   - component: {fileID: 568713729}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Puerta_Falsa
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8100,7 +8101,7 @@ GameObject:
   - component: {fileID: 598407855}
   - component: {fileID: 598407854}
   - component: {fileID: 598407853}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Carril_Muro_Norte
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8783,7 +8784,7 @@ GameObject:
   - component: {fileID: 659390405}
   - component: {fileID: 659390404}
   - component: {fileID: 659390403}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Techo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9332,7 +9333,7 @@ GameObject:
   - component: {fileID: 701527846}
   - component: {fileID: 701527845}
   - component: {fileID: 701527844}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Slalom_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11751,7 +11752,7 @@ GameObject:
   - component: {fileID: 894909043}
   - component: {fileID: 894909042}
   - component: {fileID: 894909041}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Slalom_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11863,7 +11864,7 @@ GameObject:
   - component: {fileID: 905117145}
   - component: {fileID: 905117144}
   - component: {fileID: 905117143}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Slalom_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12722,7 +12723,7 @@ GameObject:
   - component: {fileID: 973073392}
   - component: {fileID: 973073391}
   - component: {fileID: 973073390}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Slalom_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16242,7 +16243,7 @@ GameObject:
   - component: {fileID: 1265475615}
   - component: {fileID: 1265475617}
   - component: {fileID: 1265475616}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Puerta_Falsa
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16639,7 +16640,7 @@ GameObject:
   - component: {fileID: 1312682159}
   - component: {fileID: 1312682158}
   - component: {fileID: 1312682157}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cuerpo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18690,7 +18691,7 @@ GameObject:
   - component: {fileID: 1509034521}
   - component: {fileID: 1509034520}
   - component: {fileID: 1509034519}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Slalom_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19428,7 +19429,7 @@ GameObject:
   - component: {fileID: 1577780410}
   - component: {fileID: 1577780409}
   - component: {fileID: 1577780408}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Techo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22267,7 +22268,7 @@ GameObject:
   - component: {fileID: 1782705773}
   - component: {fileID: 1782705772}
   - component: {fileID: 1782705771}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Carril_Muro_Sur
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22493,6 +22494,123 @@ Transform:
   - {fileID: 489629808}
   m_Father: {fileID: 250359958}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1804722172
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 502829604}
+    m_Modifications:
+    - target: {fileID: 4124335860685767997, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 504559810}
+    - target: {fileID: 4124335860685767997, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: waypoints.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124335860685767997, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: 'waypoints.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1202381206}
+    - target: {fileID: 4124335860685767997, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: 'waypoints.Array.data[1]'
+      value: 
+      objectReference: {fileID: 700941980}
+    - target: {fileID: 4124335860685767997, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: 'waypoints.Array.data[2]'
+      value: 
+      objectReference: {fileID: 389477367}
+    - target: {fileID: 4124335860685767997, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: 'waypoints.Array.data[3]'
+      value: 
+      objectReference: {fileID: 80020716}
+    - target: {fileID: 4124335860685767997, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: 'waypoints.Array.data[4]'
+      value: 
+      objectReference: {fileID: 608782664}
+    - target: {fileID: 4124335860685767997, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: 'waypoints.Array.data[5]'
+      value: 
+      objectReference: {fileID: 1263448100}
+    - target: {fileID: 4556170159613109621, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: m_Name
+      value: Thumper
+      objectReference: {fileID: 0}
+    - target: {fileID: 6486636495512218721, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -15
+      objectReference: {fileID: 0}
+    - target: {fileID: 6486636495512218721, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6486636495512218721, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -18
+      objectReference: {fileID: 0}
+    - target: {fileID: 6486636495512218721, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6486636495512218721, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6486636495512218721, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6486636495512218721, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6486636495512218721, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6486636495512218721, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6486636495512218721, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4556170159613109621, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1804722175}
+  m_SourcePrefab: {fileID: 100100000, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+--- !u!4 &1804722173 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6486636495512218721, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+  m_PrefabInstance: {fileID: 1804722172}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1804722174 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4556170159613109621, guid: 35621eb4109697c44b588d97f29a2bc5, type: 3}
+  m_PrefabInstance: {fileID: 1804722172}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1804722175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1804722174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c89440739c4afcd4e9b3e4021e2a4012, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LOSDebug
+  player: {fileID: 504559810}
+  colorLibre: {r: 0, g: 1, b: 0, a: 1}
+  colorBloqueado: {r: 1, g: 0, b: 0, a: 1}
 --- !u!1 &1810089961
 GameObject:
   m_ObjectHideFlags: 0
@@ -23862,7 +23980,7 @@ GameObject:
   - component: {fileID: 1932599154}
   - component: {fileID: 1932599153}
   - component: {fileID: 1932599152}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Slalom_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24583,7 +24701,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2003422042}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Casa_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24855,7 +24973,7 @@ GameObject:
   - component: {fileID: 2039297622}
   - component: {fileID: 2039297621}
   - component: {fileID: 2039297620}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Bloque_Circuito
   m_TagString: Untagged
   m_Icon: {fileID: 0}

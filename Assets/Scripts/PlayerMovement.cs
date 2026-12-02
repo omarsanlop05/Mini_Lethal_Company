@@ -69,19 +69,22 @@ public class PlayerMovement : MonoBehaviour {
             rb.MoveRotation(targetRotation);
         }
 
-        // 2. Calcular dirección de movimiento deseada
-        Vector3 moveDirection = (transform.forward * moveInput.y + transform.right * moveInput.x).normalized;
+        // 2. Filtrar ruido/drift del control (Deadzone de 0.15)
+        Vector2 cleanInput = moveInput.magnitude < 0.15f ? Vector2.zero : moveInput;
 
-        // 3. Evitar empujar directamente contra paredes (elimina la vibración al chocar)
+        // 3. Calcular dirección de movimiento deseada
+        Vector3 moveDirection = (transform.forward * cleanInput.y + transform.right * cleanInput.x).normalized;
+
+        // 4. Evitar empujar directamente contra paredes
         if (moveDirection.sqrMagnitude > 0.01f) {
             if (rb.SweepTest(moveDirection, out RaycastHit hit, 0.15f, QueryTriggerInteraction.Ignore)) {
-                // Proyecta el movimiento a lo largo de la pared para deslizarse suavemente
                 moveDirection = Vector3.ProjectOnPlane(moveDirection, hit.normal).normalized;
             }
         }
 
         Vector3 targetVelocity = moveDirection * moveSpeed;
 
+        // Si no hay input, frenar en seco el movimiento horizontal (mantiene la gravedad en Y)
         rb.linearVelocity = new Vector3(
             targetVelocity.x,
             rb.linearVelocity.y,

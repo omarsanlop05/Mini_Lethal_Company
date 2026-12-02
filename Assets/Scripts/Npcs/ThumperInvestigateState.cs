@@ -24,7 +24,7 @@ public class ThumperInvestigateState : State
         if (EnemyPerception.HasLineOfSight(npc.transform, player, LayerMask.GetMask("Obstacle"))
             && Vector3.Distance(npc.transform.position, player.position) < 20f)
         {
-            nextState = new ThumperChaseState(npc, agent, animator, player);
+            nextState = new ThumperChargeState(npc, agent, animator, player);
             stage = EVENT.EXIT;
         }
         else if (timer >= investigateTime)
@@ -34,4 +34,4 @@ public class ThumperInvestigateState : State
             stage = EVENT.EXIT;
         }
     }
-}
+}

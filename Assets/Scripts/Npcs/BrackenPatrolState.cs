@@ -56,7 +56,7 @@ public class BrackenPatrolState : State
             switch (type)
             {
                 case EnemyStateController.EnemyType.Thumper:
-                    nextState = new ThumperChaseState(npc, agent, animator, player);
+                    nextState = new ThumperAlertState(npc, agent, animator, player);
                     break;
                 case EnemyStateController.EnemyType.CoilHead:
                     nextState = new CoilHeadChaseState(npc, agent, animator, player);
