@@ -16,10 +16,13 @@ public class BrackenPatrolState : State
         : base(_npc, _agent, _anim, _player)
     {
         name = STATE.PATROL;
-        waypoints = _waypoints;
 
         var controller = npc.GetComponent<EnemyStateController>();
         type = controller != null ? controller.enemyType : EnemyStateController.EnemyType.Bracken;
+
+        waypoints = (_waypoints != null && _waypoints.Length > 0)
+        ? _waypoints
+        : (controller != null ? controller.waypoints : null);
 
         switch (type)
         {
